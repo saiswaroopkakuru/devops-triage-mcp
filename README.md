@@ -1,6 +1,6 @@
 # DevOps Triage & Automation MCP (`devops-triage-mcp`)
 
-Zero-dependency Model Context Protocol (MCP) server for **Claude Code**, **OpenAI Codex**, and **Cursor**.
+Zero-dependency Python Model Context Protocol (MCP) server for **Claude Code**, **OpenAI Codex**, and **Cursor**.
 
 Provides guarded DevOps CLI execution (`docker`, `kubectl`, `helm`, `gh`, `glab`, `git`, `terraform`), deep root-cause triage across **CI/CD pipelines**, **Docker builds/containers**, and **Kubernetes clusters**, and ready-to-use **self-healing & prevention automation**.
 
@@ -8,68 +8,72 @@ Provides guarded DevOps CLI execution (`docker`, `kubectl`, `helm`, `gh`, `glab`
 
 ## Quick Setup
 
-Requires Node.js 18+. No dependencies to install.
+Requires Python 3.9+. Pure standard library, no dependencies.
+
+```bash
+pipx install git+https://github.com/saiswaroopkakuru/devops-triage-mcp.git
+devops-triage-mcp --self-check
+```
+
+Or run from a clone without installing:
 
 ```bash
 git clone https://github.com/saiswaroopkakuru/devops-triage-mcp.git
 cd devops-triage-mcp
-npm test
+python -m unittest discover -s tests
+python -m devops_triage_mcp --self-check
 ```
 
-Replace `/absolute/path/to/devops-triage-mcp` below with where you cloned it, or run `npm run setup:print` to print ready-made configs for your machine.
+Run `devops-triage-mcp setup --print` to print ready-made configs for your machine (they use the absolute interpreter path, so GUI clients work even when `pipx`'s bin folder is not on their `PATH`).
 
 ### 1. Claude Code
 
-Run in your terminal:
-
 ```bash
-claude mcp add --scope user devops-triage -- node "/absolute/path/to/devops-triage-mcp/src/index.js"
+claude mcp add --scope user devops-triage -- devops-triage-mcp
 ```
-
-Or copy `configs/claude-code.mcp.json` to `.mcp.json` in your repository root.
 
 ### 2. OpenAI Codex
 
-Run in your terminal:
-
 ```bash
-codex mcp add devops-triage -- node "/absolute/path/to/devops-triage-mcp/src/index.js"
+codex mcp add devops-triage -- devops-triage-mcp
 ```
 
-Or merge `configs/codex.config.toml` into `~/.codex/config.toml` (or `.codex/config.toml` in your project):
+Or in `~/.codex/config.toml`:
 
 ```toml
 [mcp_servers.devops_triage]
-command = "node"
-args = ["/absolute/path/to/devops-triage-mcp/src/index.js"]
+command = "devops-triage-mcp"
 startup_timeout_sec = 15
-tool_timeout_sec = 120
+tool_timeout_sec = 900
 ```
+
+`tool_timeout_sec = 900` leaves room for `devops_install_tool` (installs can take several minutes).
 
 ### 3. Cursor
 
-Copy `configs/cursor.mcp.json` to `.cursor/mcp.json` in your workspace (or `~/.cursor/mcp.json` globally):
+`.cursor/mcp.json` or `~/.cursor/mcp.json`:
 
 ```json
 {
   "mcpServers": {
     "devops-triage": {
-      "command": "node",
-      "args": [
-        "/absolute/path/to/devops-triage-mcp/src/index.js"
-      ]
+      "command": "devops-triage-mcp"
     }
   }
 }
 ```
 
+Working from a clone? Run `pipx install .` (or `pip install -e .`) inside it first, then use the same commands.
+
 ### Automatic Project Installer
 
-Write `.mcp.json`, `.cursor/mcp.json`, and `.codex/config.toml` into any repo in one command:
+Write `.mcp.json`, `.cursor/mcp.json`, and `.codex/config.toml` into any repo in one command (existing entries are merged, not overwritten):
 
 ```bash
-node "/absolute/path/to/devops-triage-mcp/scripts/install-clients.js" --project /path/to/your/repo
+devops-triage-mcp setup --project /path/to/your/repo
+devops-triage-mcp setup --user        # ~/.cursor/mcp.json and ~/.codex/config.toml
 ```
+
 
 ---
 
@@ -101,7 +105,7 @@ node "/absolute/path/to/devops-triage-mcp/scripts/install-clients.js" --project 
 | Runtimes & build | node, npm, python, go, java, mvn, gradle, dotnet, make |
 | Utilities | jq, yq, curl, openssl, ssh |
 
-Add a tool by adding one entry to `src/catalog/tools.js`. That single entry drives the env check, the run-command allowlist and read-only policy, workspace recommendations, and install hints.
+Add a tool by adding one entry to `devops_triage_mcp/data/catalog_data.py`. That single entry drives the env check, the run-command allowlist and read-only policy, workspace recommendations, and install hints.
 
 On Windows, `.cmd` shims (`az`, `gcloud`, `npm`) are run through `cmd.exe` with strict argument checks. Binaries are resolved only from absolute `PATH` entries, so an executable planted in the analyzed repo is never run.
 
@@ -116,8 +120,8 @@ On Windows, `.cmd` shims (`az`, `gcloud`, `npm`) are run through `cmd.exe` with 
 ## Verification
 
 ```bash
-npm test
-npm run self-check
+python -m unittest discover -s tests
+python -m devops_triage_mcp --self-check
 ```
 
 ## License

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "devops-triage-mcp"
+version = "2.0.0"
+description = "MCP server: checks/installs 66 DevOps CLIs, runs them behind a read-only guardrail, triages CI/CD, Docker, and Kubernetes failures, and generates prevention automation."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Sai Swaroop Kakuru" }]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["mcp", "model-context-protocol", "devops", "kubernetes", "docker", "ci-cd", "triage", "claude", "codex", "cursor"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: System :: Systems Administration",
+]
+
+[project.urls]
+Homepage = "https://github.com/saiswaroopkakuru/devops-triage-mcp"
+Issues = "https://github.com/saiswaroopkakuru/devops-triage-mcp/issues"
+
+[project.scripts]
+devops-triage-mcp = "devops_triage_mcp.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["devops_triage_mcp*"]

@@ -1,7 +1,12 @@
-node_modules/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
 *.log
 .env
 .env.*
 .DS_Store
 Thumbs.db
-coverage/
