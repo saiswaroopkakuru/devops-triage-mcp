@@ -15,6 +15,15 @@ pipx install git+https://github.com/saiswaroopkakuru/devops-triage-mcp.git
 devops-triage-mcp --self-check
 ```
 
+Or with [uv](https://docs.astral.sh/uv/) (also works where pipx fails, e.g. the Microsoft Store build of Python on Windows):
+
+```bash
+uv tool install git+https://github.com/saiswaroopkakuru/devops-triage-mcp.git
+devops-triage-mcp --self-check
+```
+
+Update later with `uv tool upgrade devops-triage-mcp` (or `pipx upgrade devops-triage-mcp`).
+
 Or run from a clone without installing:
 
 ```bash
@@ -24,7 +33,7 @@ python -m unittest discover -s tests
 python -m devops_triage_mcp --self-check
 ```
 
-Run `devops-triage-mcp setup --print` to print ready-made configs for your machine (they use the absolute interpreter path, so GUI clients work even when `pipx`'s bin folder is not on their `PATH`).
+Run `devops-triage-mcp setup --print` to print ready-made configs for your machine (they use the absolute interpreter path, so GUI clients work even when the `pipx`/`uv` bin folder is not on their `PATH`).
 
 ### 1. Claude Code
 
@@ -63,7 +72,7 @@ tool_timeout_sec = 900
 }
 ```
 
-Working from a clone? Run `pipx install .` (or `pip install -e .`) inside it first, then use the same commands.
+Working from a clone? Run `uv tool install .`, `pipx install .`, or `pip install -e .` inside it first, then use the same commands.
 
 ### Automatic Project Installer
 
