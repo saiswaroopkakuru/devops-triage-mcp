@@ -1,0 +1,44 @@
+{
+  "name": "devops-triage-mcp",
+  "version": "1.1.0",
+  "description": "MCP server for Claude Code, OpenAI Codex, and Cursor: DevOps command execution, root-cause triage across CI/CD, Docker, and Kubernetes, and remediation automation.",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "devops-triage-mcp": "./src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "self-check": "node src/index.js --self-check",
+    "test": "node --test test/mcp-server.test.js",
+    "setup:print": "node scripts/install-clients.js --print",
+    "setup:project": "node scripts/install-clients.js --project ."
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "claude-code",
+    "codex",
+    "cursor",
+    "devops",
+    "cicd",
+    "docker",
+    "kubernetes",
+    "triage",
+    "sre",
+    "model-context-protocol",
+    "ci-cd"
+  ],
+  "license": "MIT",
+  "author": "Sai Swaroop Kakuru",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/saiswaroopkakuru/devops-triage-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/saiswaroopkakuru/devops-triage-mcp/issues"
+  },
+  "homepage": "https://github.com/saiswaroopkakuru/devops-triage-mcp#readme"
+}

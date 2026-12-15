@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "devops-triage": {
+      "command": "node",
+      "args": [
+        "/absolute/path/to/devops-triage-mcp/src/index.js"
+      ]
+    }
+  }
+}
